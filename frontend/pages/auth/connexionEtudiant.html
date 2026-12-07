@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Gestion de plainte</title>
+    <link rel="stylesheet" href="/frontend/css/styleAuth.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="authHeader">
+        <div class="logo">✦</div>
+        <h1>GESTION DE PLAINTE</h1>
+        <p>ESPACE ÉTUDIANT</p>
+    </header>
+
+    <form class="connexionForm" data-role="etudiant">
+
+        <h2>Bienvenue !</h2>
+        <p class="description">
+            Connectez-vous à votre espace étudiant.
+        </p>
+
+        <div class="formGroup">
+            <label>Adresse e-mail</label>
+            <input
+                type="email"
+                class="emailInput"
+                placeholder="Votre adresse e-mail"
+                required
+            >
+        </div>
+
+        <div class="formGroup">
+            <label>Mot de passe</label>
+            <input
+                type="password"
+                class="passwordInput"
+                placeholder="Votre mot de passe"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submitBtn">
+            Se connecter
+        </button>
+
+        <p class="login">
+            Vous n'avez pas encore de compte ?
+            <a href="inscriptionEtudiant.html">
+                Créer un compte
+            </a>
+        </p>
+
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/frontend/js/auth/connexion.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Gestion de plainte</title>
+    <link rel="stylesheet" href="/frontend/css/styleAuth.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="authHeader">
+        <div class="logo">✦</div>
+        <h1>GESTION DE PLAINTE</h1>
+        <p>ESPACE ÉTUDIANT</p>
+    </header>
+
+    <form class="inscriptionForm" data-role="etudiant">
+
+        <h2>Créer votre compte étudiant</h2>
+        <p class="description">Veuillez renseigner vos informations.</p>
+
+        <div class="formGroup">
+            <label>Nom</label>
+            <input type="text" class="nameInput"
+                   placeholder="Votre nom" required>
+        </div>
+
+        <div class="formGroup">
+            <label>Prénom</label>
+            <input type="text" class="firstnameInput"
+                   placeholder="Votre prénom" required>
+        </div>
+
+        <div class="formGroup">
+            <label>Email</label>
+            <input type="email" class="emailInput"
+                   placeholder="Votre adresse email" required>
+        </div>
+
+        <div class="formGroup">
+            <label>Filière</label>
+            <select class="filiereInput" required>
+                <option value="">Choisir votre filière</option>
+            </select>
+        </div>
+
+        <div class="formGroup">
+            <label>Niveau</label>
+            <select class="niveauInput" required>
+                <option value="">Choisir votre niveau</option>
+                <option value="L1">Licence 1</option>
+                <option value="L2">Licence 2</option>
+                <option value="L3">Licence 3</option>
+            </select>
+        </div>
+
+        <div class="formGroup">
+            <label>Mot de passe</label>
+            <input type="password" class="passwordInput"
+                   placeholder="Votre mot de passe" required>
+        </div>
+
+        <button type="submit" class="submitBtn">
+            Créer mon compte
+        </button>
+
+        <p class="login">
+            Vous avez déjà un compte ?
+            <a href="connexionEtudiant.html">Se connecter</a>
+        </p>
+
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/frontend/js/auth/inscription.js"></script>
+</body>
+</html>
