@@ -193,7 +193,7 @@ app.post("/connexion/etudiant", async (req, res) => {
         }
 
         // 3. Rechercher l'étudiant
-        const [utilisateurs] = await db.execute(
+        const [etudiants] = await db.execute(
             `SELECT id_etudiant, nom, prenom, email, mot_de_passe
              FROM etudiants
              WHERE email = ?`,
@@ -201,18 +201,18 @@ app.post("/connexion/etudiant", async (req, res) => {
         );
 
         // 4. Vérifier si l'étudiant existe
-        if (utilisateurs.length === 0) {
+        if (etudiants.length === 0) {
             return res.status(401).json({
                 message: "Email ou mot de passe incorrect."
             });
         }
 
-        const utilisateur = utilisateurs[0];
+        const etudiant = etudiants[0];
 
         // 5. Comparer les mots de passe
         const motDePasseCorrect = await bcrypt.compare(
             password,
-            utilisateur.mot_de_passe
+            etudiant.mot_de_passe
         );
 
         if (!motDePasseCorrect) {
@@ -224,8 +224,8 @@ app.post("/connexion/etudiant", async (req, res) => {
         // 6. Générer le token
         const token = jwt.sign(
             {
-                id: utilisateur.id_etudiant,
-                email: utilisateur.email
+                id: etudiant.id_etudiant,
+                email: etudiant.email
             },
             SECRET_KEY,
             {
@@ -241,10 +241,10 @@ app.post("/connexion/etudiant", async (req, res) => {
             token: token,
 
             utilisateur: {
-                id: utilisateur.id_etudiant,
-                nom: utilisateur.nom,
-                prenom: utilisateur.prenom,
-                email: utilisateur.email
+                id: etudiant.id_etudiant,
+                nom: etudiant.nom,
+                prenom: etudiant.prenom,
+                email: etudiant.email
             }
 
         });
@@ -264,8 +264,115 @@ app.post("/connexion/etudiant", async (req, res) => {
 
 
 
+app.post("/connexion/responsable", async (req, res) => {
 
-function verifierToken(req, res, next) {
+    try {
+
+        // 1. Récupérer les données
+        const { email, password } = req.body;
+
+        // 2. Vérifier les champs
+        if (!email?.trim() || !password) {
+
+            return res.status(400).json({
+                message: "Veuillez remplir tous les champs."
+            });
+
+        }
+
+        // 3. Rechercher le responsable
+        const [responsables] = await db.execute(
+            `SELECT id_responsable, nom, prenom,
+                    email, mot_de_passe
+             FROM responsables_pedagogiques
+             WHERE email = ?`,
+            [email.trim()]
+        );
+
+        // 4. Vérifier son existence
+        if (responsables.length === 0) {
+
+            return res.status(401).json({
+                message: "Email ou mot de passe incorrect."
+            });
+
+        }
+
+        const responsable = responsables[0];
+
+        // 5. Vérifier si le compte est actif
+        // if (responsable.actif !== 1) {
+
+        //     return res.status(403).json({
+        //         message: "Votre compte est désactivé."
+        //     });
+
+        // }
+
+        // 6. Vérifier le mot de passe
+        const motDePasseCorrect = await bcrypt.compare(
+            password,
+            responsable.mot_de_passe
+        );
+
+        if (!motDePasseCorrect) {
+
+            return res.status(401).json({
+                message: "Email ou mot de passe incorrect."
+            });
+
+        }
+
+        // 7. Générer le JWT
+        const token = jwt.sign(
+            {
+                id: responsable.id_responsable,
+                email: responsable.email,
+                // role: "responsable_pedagogique"
+            },
+            SECRET_KEY,
+            {
+                expiresIn: "2h"
+            }
+        );
+
+        // 8. Répondre au frontend
+        return res.status(200).json({
+
+            message: "Connexion réussie !",
+
+            token: token,
+
+            utilisateur: {
+                id: responsable.id_responsable,
+                nom: responsable.nom,
+                prenom: responsable.prenom,
+                email: responsable.email,
+                // role: "responsable_pedagogique"
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Erreur connexion responsable :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la connexion."
+        });
+
+    }
+
+});
+
+
+
+
+
+
+
+
+function verifierTokenEtudiant(req, res, next) {
 
     console.log("Middleware appelé !");
 
@@ -285,9 +392,9 @@ function verifierToken(req, res, next) {
 
     try {
 
-        const utilisateur = jwt.verify(token, SECRET_KEY);
+        const etudiant = jwt.verify(token, SECRET_KEY);
 
-        req.utilisateur = utilisateur;
+        req.etudiant = etudiant;
 
         next();
 
@@ -303,14 +410,71 @@ function verifierToken(req, res, next) {
 
 
 
-app.get("/etudiant/page", verifierToken, (req, res) => {
+app.get("/etudiant/page", verifierTokenEtudiant, (req, res) => {
 
     res.json({
         message: "Bienvenue sur ton espace étudiant !",
-        utilisateur: req.utilisateur
+        etudiant: req.etudiant
     });
 
 });
+
+
+
+
+
+
+
+
+function verifierTokenResponsable(req, res, next) {
+
+    console.log("Middleware appelé !");
+
+    const authorization = req.headers.authorization;
+
+    console.log("Authorization :", authorization);
+
+    // const authorization = req.headers.authorization;
+
+    if (!authorization) {
+        return res.status(401).json({
+            message: "Accès refusé. Connectez-vous."
+        });
+    }
+
+    const token = authorization.split(" ")[1];
+
+    try {
+
+        const responsable = jwt.verify(token, SECRET_KEY);
+
+        req.responsable = responsable;
+
+        next();
+
+    } catch (error) {
+
+        return res.status(401).json({
+            message: "Token invalide ou expiré."
+        });
+
+    }
+
+}
+
+app.get("/responsable/page", verifierTokenResponsable,
+    (req, res) => {
+
+        res.status(200).json({
+
+            message: "Bienvenue dans votre espace responsable pédagogique !",
+
+            responsable: req.responsable
+
+        });
+
+    }
+);
 
 
 
