@@ -1,8 +1,12 @@
 const express = require('express')
 const cors = require('cors')
 const mysql = require('mysql2/promise')
+const bcrypt = require('bcrypt');
+const jwt = require('jsonwebtoken');
 
 const app = express()
+const SECRET_KEY = "ma_cle_secrete_tres_longue";
+
 
 app.use(express.json())
 app.use(cors())
@@ -55,18 +59,29 @@ app.get('/filieres', async (req, res) => {
 });
 
 
+
 app.post("/inscription/etudiant", async (req, res) => {
 
     try {
 
-        const {nom, prenom, email, niveau, mot_de_passe, id_filiere} = req.body
-        const filiereId = Number(id_filiere)
+        // 1. Récupérer les données
+        const {
+            nom,
+            prenom,
+            email,
+            niveau,
+            mot_de_passe,
+            id_filiere
+        } = req.body;
 
+        const filiereId = Number(id_filiere);
+
+        // 2. Vérifier les champs
         if (
-            !nom ||
-            !prenom ||
-            !email ||
-            !niveau ||
+            !nom?.trim() ||
+            !prenom?.trim() ||
+            !email?.trim() ||
+            !niveau?.trim() ||
             !mot_de_passe ||
             !Number.isInteger(filiereId) ||
             filiereId <= 0
@@ -76,22 +91,22 @@ app.post("/inscription/etudiant", async (req, res) => {
             });
         }
 
-        //Vérifier que l'email existe
-        // const [emailEtudiant] = await db.query(
-        //     "SELECT email FROM etudiants WHERE email = ?",
-        //     [email]
-        // );
+        // 3. Vérifier si l'email existe déjà
+        const [emailExistant] = await db.execute(
+            "SELECT id_etudiant FROM etudiants WHERE email = ?",
+            [email.trim()]
+        );
 
-        // if (emailEtudiant.length > 0) {
-        //     return res.status(400).json({
-        //         message: "Cet email est déja utilisé."
-        //     });
-        // }
+        if (emailExistant.length > 0) {
+            return res.status(409).json({
+                message: "Cette adresse email est déjà utilisée."
+            });
+        }
 
-        //Vérifier que la filière existe
-        const [filieres] = await db.query(
+        // 4. Vérifier si la filière existe
+        const [filieres] = await db.execute(
             "SELECT id_filiere FROM filieres WHERE id_filiere = ?",
-            [id_filiere]
+            [filiereId]
         );
 
         if (filieres.length === 0) {
@@ -100,34 +115,202 @@ app.post("/inscription/etudiant", async (req, res) => {
             });
         }
 
-        //Insérer l'étudiant
+        // 5. Hacher le mot de passe
+        const motDePasseHash = await bcrypt.hash(
+            mot_de_passe,
+            10
+        );
+
+        // 6. Enregistrer l'étudiant
         const sql = `
             INSERT INTO etudiants
             (nom, prenom, email, niveau, mot_de_passe, id_filiere)
             VALUES (?, ?, ?, ?, ?, ?)
         `;
 
-        const [result] = await db.query(sql, [
-            nom,
-            prenom,
-            email,
-            niveau,
-            mot_de_passe,
-            id_filiere
+        const [result] = await db.execute(sql, [
+            nom.trim(),
+            prenom.trim(),
+            email.trim(),
+            niveau.trim(),
+            motDePasseHash,
+            filiereId
         ]);
 
-        //Répondre au frontend
-        res.status(201).json({
+        // 7. Générer le JWT
+        const token = jwt.sign(
+            {
+                id: result.insertId,
+                email: email.trim()
+            },
+            SECRET_KEY,
+            {
+                expiresIn: "2h"
+            }
+        );
+
+        // 8. Répondre au frontend
+        return res.status(201).json({
+
             message: "Inscription réussie !",
-            id_etudiant: result.insertId
+
+            token: token,
+
+            utilisateur: {
+                id: result.insertId,
+                email: email.trim()
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Erreur inscription :", error);
+
+        return res.status(500).json({
+            message: "Une erreur est survenue lors de l'inscription."
         });
 
     }
-    catch (error) {
-        console.error(error);
+
+});
+
+
+
+
+app.post("/connexion/etudiant", async (req, res) => {
+
+    try {
+
+        // 1. Récupérer les données
+        const { email, password } = req.body;
+
+        // 2. Vérifier les champs
+        if (!email?.trim() || !password) {
+            return res.status(400).json({
+                message: "Veuillez remplir tous les champs."
+            });
+        }
+
+        // 3. Rechercher l'étudiant
+        const [utilisateurs] = await db.execute(
+            `SELECT id_etudiant, nom, prenom, email, mot_de_passe
+             FROM etudiants
+             WHERE email = ?`,
+            [email.trim()]
+        );
+
+        // 4. Vérifier si l'étudiant existe
+        if (utilisateurs.length === 0) {
+            return res.status(401).json({
+                message: "Email ou mot de passe incorrect."
+            });
+        }
+
+        const utilisateur = utilisateurs[0];
+
+        // 5. Comparer les mots de passe
+        const motDePasseCorrect = await bcrypt.compare(
+            password,
+            utilisateur.mot_de_passe
+        );
+
+        if (!motDePasseCorrect) {
+            return res.status(401).json({
+                message: "Email ou mot de passe incorrect."
+            });
+        }
+
+        // 6. Générer le token
+        const token = jwt.sign(
+            {
+                id: utilisateur.id_etudiant,
+                email: utilisateur.email
+            },
+            SECRET_KEY,
+            {
+                expiresIn: "2h"
+            }
+        );
+
+        // 7. Répondre au frontend
+        return res.status(200).json({
+
+            message: "Connexion réussie !",
+
+            token: token,
+
+            utilisateur: {
+                id: utilisateur.id_etudiant,
+                nom: utilisateur.nom,
+                prenom: utilisateur.prenom,
+                email: utilisateur.email
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Erreur connexion :", error);
+
+        return res.status(500).json({
+            message: "Erreur lors de la connexion."
+        });
+
     }
 
-})
+});
+
+
+
+
+
+function verifierToken(req, res, next) {
+
+    console.log("Middleware appelé !");
+
+    const authorization = req.headers.authorization;
+
+    console.log("Authorization :", authorization);
+
+    // const authorization = req.headers.authorization;
+
+    if (!authorization) {
+        return res.status(401).json({
+            message: "Accès refusé. Connectez-vous."
+        });
+    }
+
+    const token = authorization.split(" ")[1];
+
+    try {
+
+        const utilisateur = jwt.verify(token, SECRET_KEY);
+
+        req.utilisateur = utilisateur;
+
+        next();
+
+    } catch (error) {
+
+        return res.status(401).json({
+            message: "Token invalide ou expiré."
+        });
+
+    }
+
+}
+
+
+
+app.get("/etudiant/page", verifierToken, (req, res) => {
+
+    res.json({
+        message: "Bienvenue sur ton espace étudiant !",
+        utilisateur: req.utilisateur
+    });
+
+});
 
 
 
