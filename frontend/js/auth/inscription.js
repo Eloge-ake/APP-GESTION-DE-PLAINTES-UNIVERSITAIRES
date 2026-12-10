@@ -1,8 +1,6 @@
 
-// Récupération du formulaire
 const inscriptionForm = document.querySelector(".inscriptionForm");
 
-// Récupération des champs
 const nameInput = document.querySelector(".nameInput");
 const firstnameInput = document.querySelector(".firstnameInput");
 const emailInput = document.querySelector(".emailInput");
@@ -11,77 +9,105 @@ const niveauInput = document.querySelector(".niveauInput");
 const passwordInput = document.querySelector(".passwordInput");
 
 
-axios.get("http://localhost:5000/filieres")
-.then(response => {
-    const filieres = response.data;
+// 1. Récupérer les filières
+async function chargerFilieres() {
 
-    selectFiliere.innerHTML = `
-        <option value="">-- Choisir votre filière --</option>
-    `;
+    try {
 
-    filieres.forEach(filiere => {
+        const response = await axios.get(
+            "http://localhost:5000/filieres"
+        );
 
-        const option = document.createElement("option");
+        const filieres = response.data;
 
-        option.value = filiere.id_filiere;
-        option.textContent = filiere.nom_filiere;
+        selectFiliere.innerHTML = `
+            <option value="">-- Choisir votre filière --</option>
+        `;
 
-        selectFiliere.appendChild(option);
+        filieres.forEach(filiere => {
 
-    });
+            const option = document.createElement("option");
 
-})
-.catch(error => {
+            option.value = filiere.id_filiere;
+            option.textContent = filiere.nom_filiere;
 
-    console.error("Erreur :", error);
+            selectFiliere.appendChild(option);
 
-    selectFiliere.innerHTML = `
-        <option value="">Impossible de charger les filières</option>
-    `;
+        });
 
-});
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Impossible de charger les filières.");
+
+    }
+
+}
+
+chargerFilieres();
 
 
-// Écoute de la soumission du formulaire
+// 2. Inscription
 inscriptionForm.addEventListener("submit", async (event) => {
 
-    // Empêcher le rechargement de la page
     event.preventDefault();
 
-    // Récupération des valeurs saisies
-    // const nom = nameInput.value.trim();
-    // const prenom = firstnameInput.value.trim();
-    // const email = emailInput.value.trim();
-    // const id_filiere = Number(selectFiliere.value);
-    // const niveau = niveauInput.value;
-    // const mot_de_passe = passwordInput.value;
-
-    // Création de l'objet etudiant avec les valeurs récupérées
     const etudiant = {
+
         nom: nameInput.value.trim(),
+
         prenom: firstnameInput.value.trim(),
+
         email: emailInput.value.trim(),
+
         id_filiere: Number(selectFiliere.value),
+
         niveau: niveauInput.value.trim(),
+
         mot_de_passe: passwordInput.value
+
     };
 
-    try{
-        const response = await axios.post("http://localhost:5000/inscription/etudiant", etudiant)
+    try {
+
+        const response = await axios.post(
+            "http://localhost:5000/inscription/etudiant",
+            etudiant
+        );
+
+        // 3. Récupérer le token
+        const token = response.data.token;
+
+        // 4. Enregistrer le token
+        localStorage.setItem("token", token);
+
+        // 5. Enregistrer les informations utilisateur
+        localStorage.setItem(
+            "utilisateur",
+            JSON.stringify(response.data.utilisateur)
+        );
+
+        // 6. Réinitialiser le formulaire
+        inscriptionForm.reset();
 
         alert(response.data.message);
-        // formulaire.reset();
-    }
-    catch(error){
-        console.error("Erreur :", error.response?.data || error.message)
+
+        // 7. Rediriger vers l'espace étudiant
+        window.location.href = "/frontend/pages/auth/pageEtudiant.html";
+
+    } catch (error) {
+
+        console.error(
+            "Erreur :",
+            error.response?.data || error.message
+        );
 
         alert(
             error.response?.data?.message ||
-            "Une erreur est survenue lors de l'inscription"
+            "Une erreur est survenue lors de l'inscription."
         );
-    }
 
-    // Affichage dans la console
-    console.log(etudiant);
+    }
 
 });
