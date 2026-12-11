@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des plaintes</title>
+    <link rel="stylesheet" href="/css/etudiant.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>GESTION DE</h2>
+                <h2>PLAINTES</h2>
+            </div>
+
+            <nav>
+                <button class="nav-link active" onclick="afficherPage('new', this)">
+                    <span>✎</span> New
+                </button>
+
+                <button class="nav-link" onclick="afficherPage('historique', this)">
+                    <span>▤</span> Historique
+                </button>
+            </nav>
+
+            <!-- UTILISATEUR CONNECTÉ -->
+            <div class="user-card" onclick="afficherProfil()">
+                <div class="user-icon">👤</div>
+
+                <div class="user-info">
+                    <h4 id="sidebar-nom">Jean Dupont</h4>
+                    <p id="sidebar-role">Étudiant</p>
+                </div>
+
+                <span class="arrow">›</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- PAGE NEW -->
+            <section id="page-new" class="page active-page">
+
+                <div class="form-container">
+
+                    <h1>Bienvenue <span id="prenom-bienvenue">Jean</span> !</h1>
+
+                    <p class="subtitle">
+                        Décrivez votre plainte dans l'espace ci-dessous.
+                    </p>
+
+                    <form id="form-plainte">
+
+                        <textarea
+                            id="description"
+                            placeholder="Écrivez votre plainte ici..."
+                            required
+                        ></textarea>
+
+                        <button type="submit" class="btn-primary">
+                            Envoyer →
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAGE HISTORIQUE -->
+            <section id="page-historique" class="page">
+
+                <div class="content-container">
+
+                    <h1>Historique des plaintes</h1>
+
+                    <p class="subtitle">
+                        Retrouvez toutes vos plaintes précédemment envoyées.
+                    </p>
+
+                    <div id="liste-plaintes">
+
+                        <!-- Les plaintes seront ajoutées ici avec JavaScript -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAGE PROFIL -->
+            <section id="page-profil" class="page">
+
+                <div class="profile-container">
+
+                    <div class="profile-avatar">👤</div>
+
+                    <h1>Mon profil</h1>
+                    <p class="subtitle">Informations de votre compte</p>
+
+                    <div class="profile-details">
+
+                        <div class="detail">
+                            <span>Nom</span>
+                            <strong id="profil-nom">Dupont</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Prénom</span>
+                            <strong id="profil-prenom">Jean</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Email</span>
+                            <strong id="profil-email">jean@email.com</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Filière</span>
+                            <strong id="profil-filiere">Informatique</strong>
+                        </div>
+
+                        <div class="detail">
+                            <span>Année</span>
+                            <strong id="profil-annee">Licence 2</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="btn-logout" onclick="deconnexion()">
+                        ↪ Déconnexion
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="/js/garde-etudiant.js"></script>
+    <script src="/js/etudiant.js"></script>
+</body>
+</html>
