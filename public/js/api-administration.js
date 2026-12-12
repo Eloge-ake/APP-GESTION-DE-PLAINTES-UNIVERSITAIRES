@@ -169,7 +169,7 @@ function deconnexion() {
     if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
         localStorage.removeItem('token_responsable');
         localStorage.removeItem('utilisateur');
-        window.location.href = '/connexion-responsable.html';
+        window.location.href = '/index.html';
     }
 }
 
@@ -181,6 +181,6 @@ function deconnexion() {
         console.error(error);
         localStorage.removeItem('token_responsable');
         localStorage.removeItem('utilisateur');
-        window.location.href = '/connexion-responsable.html';
+        window.location.href = '/index.html';
     }
 })();

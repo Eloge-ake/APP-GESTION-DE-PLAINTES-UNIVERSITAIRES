@@ -201,6 +201,57 @@ app.post('/connexion/etudiant', async (req, res) => {
     }
 });
 
+app.post('/connexion', async (req, res) => {
+    try {
+        const email = cleanText(req.body.email).toLowerCase();
+        const password = req.body.password;
+        if (!email || !password) {
+            return res.status(400).json({ message: 'Veuillez remplir tous les champs.' });
+        }
+
+        const [[students], [staff]] = await Promise.all([
+            db.execute(`
+                SELECT e.id_etudiant AS id, e.nom, e.prenom, e.email, e.mot_de_passe,
+                       e.niveau, e.id_filiere, f.nom_filiere AS filiere, 'etudiant' AS role
+                FROM etudiants e
+                JOIN filieres f ON f.id_filiere=e.id_filiere
+                WHERE e.email=?
+            `, [email]),
+            db.execute(`
+                SELECT r.id_responsable AS id, r.nom, r.prenom, r.email, r.mot_de_passe,
+                       r.role, r.id_filiere, f.nom_filiere AS filiere
+                FROM responsables_pedagogiques r
+                LEFT JOIN filieres f ON f.id_filiere=r.id_filiere
+                WHERE r.email=?
+            `, [email])
+        ]);
+
+        if (students.length && staff.length) {
+            return res.status(409).json({ message: 'Cette adresse est associée à plusieurs comptes. Contactez l’administration.' });
+        }
+
+        const account = students[0] || staff[0];
+        if (!account || !(await bcrypt.compare(password, account.mot_de_passe))) {
+            return res.status(401).json({ message: 'Email ou mot de passe incorrect.' });
+        }
+
+        const { mot_de_passe, ...utilisateur } = account;
+        res.json({
+            message: 'Connexion réussie !',
+            token: signToken({
+                id: utilisateur.id,
+                role: utilisateur.role,
+                email: utilisateur.email,
+                ...(utilisateur.role === 'responsable_filiere' ? { id_filiere: utilisateur.id_filiere } : {})
+            }),
+            utilisateur
+        });
+    } catch (error) {
+        console.error('Erreur connexion:', error);
+        res.status(500).json({ message: 'Erreur lors de la connexion.' });
+    }
+});
+
 app.post('/connexion/responsable', async (req, res) => {
     try {
         const email = cleanText(req.body.email).toLowerCase();

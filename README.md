@@ -2,6 +2,8 @@
 
 Application Express/MySQL avec trois rôles : étudiant, responsable de filière et administrateur. `server.js` est l’unique serveur actif et les pages client utilisent les routes de ce fichier.
 
+Tous les rôles utilisent la page unique `/index.html`. La route `POST /connexion` identifie le compte par son adresse e-mail et renvoie vers l’espace correspondant. Si une même adresse existe dans les tables étudiant et responsable, la connexion est refusée pour éviter toute ambiguïté.
+
 ## Installation
 
 1. Installer Node.js et MySQL 8.
