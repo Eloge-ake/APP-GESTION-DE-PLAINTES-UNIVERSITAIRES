@@ -1,0 +1,19 @@
+/* Visuel de fond de la page de connexion. */
+body {
+    min-height: 100vh;
+    background-color: #071624;
+    background-image:
+        linear-gradient(115deg, rgba(5, 18, 34, 0.68), rgba(5, 18, 34, 0.35)),
+        url('/assets/filiere.jpeg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+@media (max-width: 700px) {
+    body {
+        background-position: 58% center;
+        background-attachment: scroll;
+    }
+}

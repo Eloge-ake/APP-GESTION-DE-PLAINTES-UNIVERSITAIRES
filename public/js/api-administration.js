@@ -82,7 +82,6 @@ function afficherListe(containerId, liste, avecDetails) {
                 </div>
             </div>
             <span class="statut en-cours">${statutLabel(plainte.statut)}</span>
-            ${avecDetails ? '<span class="card-arrow">›</span>' : ''}
         </div>`).join('');
 }
 
@@ -111,7 +110,7 @@ function ouvrirPlainte(id) {
 
     document.getElementById('details-plainte').innerHTML = `
         <div class="detail-plainte">
-            <div class="detail-header"><h2>Détails de la plainte</h2><button class="close-detail" onclick="document.getElementById('details-plainte').innerHTML=''">×</button></div>
+            <div class="detail-header"><h2>Détails de la plainte</h2><button class="close-detail" aria-label="Fermer les détails" onclick="document.getElementById('details-plainte').innerHTML=''"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
             <div class="detail-info">
                 ${identite}
                 <p><strong>Filière :</strong> ${escapeHtml(plainte.nom_filiere)}</p>
@@ -129,8 +128,8 @@ function ouvrirPlainte(id) {
                 <label for="reponse-plainte">Réponse</label>
                 <textarea id="reponse-plainte" rows="4">${escapeHtml(plainte.reponse || '')}</textarea>
                 <div class="detail-actions">
-                    <button class="btn-valider" onclick="validerStatut(${id})">Valider</button>
-                    <button class="btn-annuler" onclick="document.getElementById('details-plainte').innerHTML=''">Annuler</button>
+                    <button class="btn-valider" onclick="validerStatut(${id})"><i class="fa-solid fa-check" aria-hidden="true"></i> Valider</button>
+                    <button class="btn-annuler" onclick="document.getElementById('details-plainte').innerHTML=''"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Annuler</button>
                 </div>
             </div>
         </div>`;
@@ -143,10 +142,10 @@ async function validerStatut(id) {
             statut: document.getElementById('nouveau-statut').value,
             reponse: document.getElementById('reponse-plainte').value
         });
-        alert(response.data.message);
+        notifier(response.data.message, 'success');
         await chargerPlaintes();
     } catch (error) {
-        alert(error.response?.data?.message || 'Impossible de modifier la plainte.');
+        notifier(error.response?.data?.message || 'Impossible de modifier la plainte.');
     }
 }
 

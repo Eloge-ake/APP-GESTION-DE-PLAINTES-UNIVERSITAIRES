@@ -70,19 +70,41 @@ function afficherProfil() {
     document.querySelectorAll('.page').forEach(element => element.classList.remove('active-page'));
     document.querySelectorAll('.nav-link').forEach(element => element.classList.remove('active'));
     document.getElementById('page-profil').classList.add('active-page');
+    fermerModificationProfil();
+}
+
+function ouvrirModificationProfil() {
+    document.getElementById('profile-view').hidden = true;
+    document.getElementById('profile-edit').hidden = false;
+}
+
+function fermerModificationProfil() {
+    document.getElementById('profile-view').hidden = false;
+    document.getElementById('profile-edit').hidden = true;
+}
+
+function annulerModificationProfil() {
+    fermerModificationProfil();
+    if (studentProfile) {
+        document.getElementById('profil-edit-nom').value = studentProfile.nom;
+        document.getElementById('profil-edit-prenom').value = studentProfile.prenom;
+        document.getElementById('profil-edit-email').value = studentProfile.email;
+        document.getElementById('profil-edit-filiere').value = studentProfile.id_filiere;
+        document.getElementById('profil-edit-niveau').value = studentProfile.niveau;
+    }
 }
 
 document.getElementById('form-plainte').addEventListener('submit', async event => {
     event.preventDefault();
     const description = document.getElementById('description').value.trim();
-    if (!description) return;
+    if (!description) return notifier('Veuillez décrire votre plainte avant de l’envoyer.', 'error');
     try {
         const response = await apiStudent.post('/api/plaintes', { description });
         document.getElementById('description').value = '';
-        alert(response.data.message);
+        notifier(response.data.message, 'success');
         await chargerHistoriqueEtudiant();
     } catch (error) {
-        alert(error.response?.data?.message || 'Impossible d’envoyer la plainte.');
+        notifier(error.response?.data?.message || 'Impossible d’envoyer la plainte.');
     }
 });
 
@@ -97,10 +119,11 @@ document.getElementById('form-profil').addEventListener('submit', async event =>
     };
     try {
         const response = await apiStudent.patch('/api/etudiant/profil', payload);
-        alert(response.data.message);
         await chargerProfilEtudiant();
+        fermerModificationProfil();
+        notifier(response.data.message, 'success');
     } catch (error) {
-        alert(error.response?.data?.message || 'Impossible de modifier le profil.');
+        notifier(error.response?.data?.message || 'Impossible de modifier le profil.');
     }
 });
 
@@ -112,5 +135,5 @@ function deconnexion() {
 
 chargerProfilEtudiant().catch(error => {
     if (error.response?.status === 401) deconnexion();
-    else alert(error.response?.data?.message || 'Erreur de chargement du profil.');
+    else notifier(error.response?.data?.message || 'Erreur de chargement du profil.');
 });

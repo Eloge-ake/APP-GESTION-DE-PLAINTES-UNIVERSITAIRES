@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
+        <link rel="icon" type="image/jpeg" href="/assets/fav.jpeg">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Espace étudiant — Gestion des plaintes</title>
     <link rel="stylesheet" href="/css/etudiant.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
 <div class="container">
     <aside class="sidebar">
-        <div class="logo"><h2>GESTION DES</h2><h2>PLAINTES</h2></div>
+        <div class="logo"><img class="logo-icon" src="/assets/esig.png" alt="Logo ESIG"><div><h2>GESTION DES</h2><h2>PLAINTES</h2></div></div>
         <nav>
-            <button class="nav-link active" onclick="afficherPage('new', this)"><span>✎</span> Nouvelle plainte</button>
-            <button class="nav-link" onclick="afficherPage('historique', this)"><span>▤</span> Historique</button>
+            <button class="nav-link active" onclick="afficherPage('new', this)"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Nouvelle plainte</button>
+            <button class="nav-link" onclick="afficherPage('historique', this)"><i class="fa-solid fa-rectangle-list" aria-hidden="true"></i> Historique</button>
         </nav>
         <div class="user-card" onclick="afficherProfil()">
-            <div class="user-icon">👤</div><div class="user-info"><h4 id="sidebar-nom">Étudiant</h4><p>Étudiant</p></div><span class="arrow">›</span>
+            <div class="user-icon"><i class="fa-regular fa-user" aria-hidden="true"></i></div><div class="user-info"><h4 id="sidebar-nom">Étudiant</h4><p>Étudiant</p></div>
         </div>
     </aside>
     <main class="main-content">
@@ -25,7 +28,7 @@
                 <p class="subtitle">Décrivez votre plainte. Elle sera transmise au responsable de votre filière.</p>
                 <form id="form-plainte">
                     <textarea id="description" maxlength="5000" placeholder="Écrivez votre plainte ici..." required></textarea>
-                    <button type="submit" class="btn-primary">Envoyer →</button>
+                    <button type="submit" class="btn-primary"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Envoyer</button>
                 </form>
             </div>
         </section>
@@ -35,21 +38,24 @@
         <section id="page-profil" class="page">
             <div class="profile-container">
                 <div class="profile-avatar">👤</div><h1>Mon profil</h1><p class="subtitle">Modifiez les informations de votre compte.</p>
-                <div class="profile-summary">
-                    <p>Nom : <strong id="profil-nom">—</strong></p>
-                    <p>Prénom : <strong id="profil-prenom">—</strong></p>
-                    <p>Email : <strong id="profil-email">—</strong></p>
-                    <p>Filière actuelle : <strong id="profil-filiere">—</strong></p>
-                    <p>Niveau actuel : <strong id="profil-annee">—</strong></p>
+                <div class="profile-summary" id="profile-view">
+                    <div class="detail"><span>Nom</span><strong id="profil-nom">—</strong></div>
+                    <div class="detail"><span>Prénom</span><strong id="profil-prenom">—</strong></div>
+                    <div class="detail"><span>Email</span><strong id="profil-email">—</strong></div>
+                    <div class="detail"><span>Filière</span><strong id="profil-filiere">—</strong></div>
+                    <div class="detail"><span>Niveau</span><strong id="profil-annee">—</strong></div>
+                    <div class="detail"><span>Rôle</span><strong>Étudiant</strong></div>
+                    <button type="button" class="btn-primary" onclick="ouvrirModificationProfil()"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Modifier mon profil</button>
                 </div>
-                <div class="profile-details">
+                <div class="profile-details" id="profile-edit" hidden>
                     <form id="form-profil">
                         <div class="detail"><label for="profil-edit-nom">Nom</label><input id="profil-edit-nom" required maxlength="100"></div>
                         <div class="detail"><label for="profil-edit-prenom">Prénom</label><input id="profil-edit-prenom" required maxlength="100"></div>
                         <div class="detail"><label for="profil-edit-email">Email</label><input id="profil-edit-email" type="email" required maxlength="150"></div>
                         <div class="detail"><label for="profil-edit-filiere">Filière</label><select id="profil-edit-filiere" required></select></div>
                         <div class="detail"><label for="profil-edit-niveau">Niveau</label><select id="profil-edit-niveau" required><option value="L1">Licence 1</option><option value="L2">Licence 2</option><option value="L3">Licence 3</option></select></div>
-                        <button type="submit" class="btn-primary">Enregistrer les modifications</button>
+                        <button type="submit" class="btn-primary"><i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> Enregistrer les modifications</button>
+                        <button type="button" class="btn-logout" onclick="annulerModificationProfil()"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Annuler</button>
                     </form>
                 </div>
                 <button class="btn-logout" onclick="deconnexion()">Se déconnecter</button>
@@ -58,6 +64,7 @@
     </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script src="/js/api-etudiant.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/api-etudiant.js"></script>
 </body>
 </html>

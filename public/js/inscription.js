@@ -38,7 +38,7 @@ async function chargerFilieres() {
 
         console.error(error);
 
-        alert("Impossible de charger les filières.");
+        notifier("Impossible de charger les filières.", 'error');
 
     }
 
@@ -90,7 +90,10 @@ inscriptionForm.addEventListener("submit", async (event) => {
         // 6. Réinitialiser le formulaire
         inscriptionForm.reset();
 
-        alert(response.data.message);
+        sessionStorage.setItem('notification_flash', JSON.stringify({
+            message: response.data.message || 'Votre compte a été créé avec succès.',
+            type: 'success'
+        }));
 
         // 7. Rediriger vers l'espace étudiant
         window.location.href = "/etudiant.html";
@@ -102,9 +105,10 @@ inscriptionForm.addEventListener("submit", async (event) => {
             error.response?.data || error.message
         );
 
-        alert(
+        notifier(
             error.response?.data?.message ||
-            "Une erreur est survenue lors de l'inscription."
+            "Une erreur est survenue lors de l'inscription.",
+            'error'
         );
 
     }

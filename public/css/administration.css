@@ -61,14 +61,10 @@ body {
 .logo-icon {
     width: 42px;
     height: 42px;
+    flex: 0 0 42px;
     border-radius: 10px;
     background: white;
-    color: var(--bleu);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 22px;
-    font-weight: bold;
+    object-fit: contain;
 }
 
 .logo h2 {

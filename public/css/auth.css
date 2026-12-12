@@ -35,8 +35,11 @@ body {
 }
 
 .logo {
-    font-size: 35px;
-    margin-bottom: 8px;
+    display: block;
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    margin: 0 auto 8px;
 }
 
 .authHeader h1 {
