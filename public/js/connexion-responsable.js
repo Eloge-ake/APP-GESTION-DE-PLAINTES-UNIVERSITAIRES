@@ -1,4 +1,3 @@
-
 const connexionForm = document.querySelector(".connexionForm");
 
 const emailInput = document.querySelector(".emailInput");
@@ -22,7 +21,7 @@ connexionForm.addEventListener("submit", async (event) => {
 
         // 2. Envoyer les données au backend
         const response = await axios.post(
-            "http://localhost:5000/connexion/responsable",
+            "/connexion/responsable",
             responsable
         );
 
@@ -34,8 +33,8 @@ connexionForm.addEventListener("submit", async (event) => {
 
         // 5. Enregistrer les informations du responsable
         localStorage.setItem(
-            "responsable",
-            JSON.stringify(response.data.responsable)
+            "utilisateur",
+            JSON.stringify(response.data.utilisateur)
         );
 
         // 6. Afficher le message

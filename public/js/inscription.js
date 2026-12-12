@@ -1,4 +1,3 @@
-
 const inscriptionForm = document.querySelector(".inscriptionForm");
 
 const nameInput = document.querySelector(".nameInput");
@@ -15,7 +14,7 @@ async function chargerFilieres() {
     try {
 
         const response = await axios.get(
-            "http://localhost:5000/filieres"
+            "/filieres"
         );
 
         const filieres = response.data;
@@ -72,7 +71,7 @@ inscriptionForm.addEventListener("submit", async (event) => {
     try {
 
         const response = await axios.post(
-            "http://localhost:5000/inscription/etudiant",
+            "/inscription/etudiant",
             etudiant
         );
 
@@ -80,7 +79,7 @@ inscriptionForm.addEventListener("submit", async (event) => {
         const token = response.data.token;
 
         // 4. Enregistrer le token
-        localStorage.setItem("token", token);
+        localStorage.setItem("token_etudiant", token);
 
         // 5. Enregistrer les informations utilisateur
         localStorage.setItem(

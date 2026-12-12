@@ -26,7 +26,7 @@ async function verifierAcces() {
         console.log("Erreur :", error.response?.data || error.message);
 
         if (error.response?.status === 401) {
-            localStorage.removeItem("token");
+            localStorage.removeItem("token_responsable");
             window.location.href = "/connexion-responsable.html";
         }
 

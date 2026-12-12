@@ -1,157 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestion des plaintes</title>
+    <title>Espace étudiant — Gestion des plaintes</title>
     <link rel="stylesheet" href="/css/etudiant.css">
 </head>
 <body>
-
-    <div class="container">
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-
-            <div class="logo">
-                <h2>GESTION DE</h2>
-                <h2>PLAINTES</h2>
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo"><h2>GESTION DES</h2><h2>PLAINTES</h2></div>
+        <nav>
+            <button class="nav-link active" onclick="afficherPage('new', this)"><span>✎</span> Nouvelle plainte</button>
+            <button class="nav-link" onclick="afficherPage('historique', this)"><span>▤</span> Historique</button>
+        </nav>
+        <div class="user-card" onclick="afficherProfil()">
+            <div class="user-icon">👤</div><div class="user-info"><h4 id="sidebar-nom">Étudiant</h4><p>Étudiant</p></div><span class="arrow">›</span>
+        </div>
+    </aside>
+    <main class="main-content">
+        <section id="page-new" class="page active-page">
+            <div class="form-container">
+                <h1>Bienvenue <span id="prenom-bienvenue">!</span></h1>
+                <p class="subtitle">Décrivez votre plainte. Elle sera transmise au responsable de votre filière.</p>
+                <form id="form-plainte">
+                    <textarea id="description" maxlength="5000" placeholder="Écrivez votre plainte ici..." required></textarea>
+                    <button type="submit" class="btn-primary">Envoyer →</button>
+                </form>
             </div>
-
-            <nav>
-                <button class="nav-link active" onclick="afficherPage('new', this)">
-                    <span>✎</span> New
-                </button>
-
-                <button class="nav-link" onclick="afficherPage('historique', this)">
-                    <span>▤</span> Historique
-                </button>
-            </nav>
-
-            <!-- UTILISATEUR CONNECTÉ -->
-            <div class="user-card" onclick="afficherProfil()">
-                <div class="user-icon">👤</div>
-
-                <div class="user-info">
-                    <h4 id="sidebar-nom">Jean Dupont</h4>
-                    <p id="sidebar-role">Étudiant</p>
+        </section>
+        <section id="page-historique" class="page">
+            <div class="content-container"><h1>Historique des plaintes</h1><p class="subtitle">Suivez les plaintes envoyées et les réponses reçues.</p><div id="liste-plaintes"></div></div>
+        </section>
+        <section id="page-profil" class="page">
+            <div class="profile-container">
+                <div class="profile-avatar">👤</div><h1>Mon profil</h1><p class="subtitle">Modifiez les informations de votre compte.</p>
+                <div class="profile-summary">
+                    <p>Nom : <strong id="profil-nom">—</strong></p>
+                    <p>Prénom : <strong id="profil-prenom">—</strong></p>
+                    <p>Email : <strong id="profil-email">—</strong></p>
+                    <p>Filière actuelle : <strong id="profil-filiere">—</strong></p>
+                    <p>Niveau actuel : <strong id="profil-annee">—</strong></p>
                 </div>
-
-                <span class="arrow">›</span>
-            </div>
-
-        </aside>
-
-
-        <!-- CONTENU PRINCIPAL -->
-        <main class="main-content">
-
-            <!-- PAGE NEW -->
-            <section id="page-new" class="page active-page">
-
-                <div class="form-container">
-
-                    <h1>Bienvenue <span id="prenom-bienvenue">Jean</span> !</h1>
-
-                    <p class="subtitle">
-                        Décrivez votre plainte dans l'espace ci-dessous.
-                    </p>
-
-                    <form id="form-plainte">
-
-                        <textarea
-                            id="description"
-                            placeholder="Écrivez votre plainte ici..."
-                            required
-                        ></textarea>
-
-                        <button type="submit" class="btn-primary">
-                            Envoyer →
-                        </button>
-
+                <div class="profile-details">
+                    <form id="form-profil">
+                        <div class="detail"><label for="profil-edit-nom">Nom</label><input id="profil-edit-nom" required maxlength="100"></div>
+                        <div class="detail"><label for="profil-edit-prenom">Prénom</label><input id="profil-edit-prenom" required maxlength="100"></div>
+                        <div class="detail"><label for="profil-edit-email">Email</label><input id="profil-edit-email" type="email" required maxlength="150"></div>
+                        <div class="detail"><label for="profil-edit-filiere">Filière</label><select id="profil-edit-filiere" required></select></div>
+                        <div class="detail"><label for="profil-edit-niveau">Niveau</label><select id="profil-edit-niveau" required><option value="L1">Licence 1</option><option value="L2">Licence 2</option><option value="L3">Licence 3</option></select></div>
+                        <button type="submit" class="btn-primary">Enregistrer les modifications</button>
                     </form>
-
                 </div>
-
-            </section>
-
-
-            <!-- PAGE HISTORIQUE -->
-            <section id="page-historique" class="page">
-
-                <div class="content-container">
-
-                    <h1>Historique des plaintes</h1>
-
-                    <p class="subtitle">
-                        Retrouvez toutes vos plaintes précédemment envoyées.
-                    </p>
-
-                    <div id="liste-plaintes">
-
-                        <!-- Les plaintes seront ajoutées ici avec JavaScript -->
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- PAGE PROFIL -->
-            <section id="page-profil" class="page">
-
-                <div class="profile-container">
-
-                    <div class="profile-avatar">👤</div>
-
-                    <h1>Mon profil</h1>
-                    <p class="subtitle">Informations de votre compte</p>
-
-                    <div class="profile-details">
-
-                        <div class="detail">
-                            <span>Nom</span>
-                            <strong id="profil-nom">Dupont</strong>
-                        </div>
-
-                        <div class="detail">
-                            <span>Prénom</span>
-                            <strong id="profil-prenom">Jean</strong>
-                        </div>
-
-                        <div class="detail">
-                            <span>Email</span>
-                            <strong id="profil-email">jean@email.com</strong>
-                        </div>
-
-                        <div class="detail">
-                            <span>Filière</span>
-                            <strong id="profil-filiere">Informatique</strong>
-                        </div>
-
-                        <div class="detail">
-                            <span>Année</span>
-                            <strong id="profil-annee">Licence 2</strong>
-                        </div>
-
-                    </div>
-
-                    <button class="btn-logout" onclick="deconnexion()">
-                        ↪ Déconnexion
-                    </button>
-
-                </div>
-
-            </section>
-
-        </main>
-
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="/js/garde-etudiant.js"></script>
-    <script src="/js/etudiant.js"></script>
+                <button class="btn-logout" onclick="deconnexion()">Se déconnecter</button>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="/js/api-etudiant.js"></script>
 </body>
 </html>
