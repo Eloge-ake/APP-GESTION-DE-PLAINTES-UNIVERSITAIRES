@@ -1,36 +1,24 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-        <link rel="icon" type="image/jpeg" href="/assets/fav.jpeg">
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion — Gestion des plaintes</title>
-    <link rel="stylesheet" href="/css/auth.css">
-    <link rel="stylesheet" href="/css/connexion-background.css">
+    <meta name="theme-color" content="#243a66">
+    <title>Accueil — Gestion des plaintes</title>
+    <link rel="icon" type="image/png" href="/assets/esig.png">
+    <link rel="stylesheet" href="/css/accueil.css">
 </head>
 <body>
-<div class="container">
-    <header class="authHeader">
+    <main class="welcome-card">
         <img class="logo" src="/assets/esig.png" alt="Logo ESIG">
-        <h1>GESTION DES PLAINTES</h1>
-        <p>ESPACE UNIVERSITAIRE</p>
-    </header>
-    <form class="connexionForm" id="connexion-form">
-        <h2>Bienvenue !</h2>
-        <p class="description">Connectez-vous à votre espace.</p>
-        <div class="formGroup">
-            <label for="email">Adresse e-mail</label>
-            <input id="email" name="email" type="email" autocomplete="username" placeholder="Votre adresse e-mail" required>
+        <p class="eyebrow">ESIG · ESPACE UNIVERSITAIRE</p>
+        <h1>Gestion des plaintes</h1>
+        <p class="intro">Un espace dédié pour transmettre vos préoccupations et suivre leur traitement auprès de votre établissement.</p>
+        <div class="actions">
+            <a class="button button-primary" href="/connexion.html">Se connecter</a>
+            <a class="button button-secondary" href="/inscription.html">Créer un compte étudiant</a>
         </div>
-        <div class="formGroup">
-            <label for="password">Mot de passe</label>
-            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
-        </div>
-        <button type="submit" class="submitBtn">Se connecter</button>
-        <p class="login">Vous êtes étudiant et n’avez pas encore de compte ? <a href="/inscription.html">Créer un compte</a></p>
-    </form>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script src="/js/connexion.js"></script>
+        <p class="note">Responsables et administrateurs : connectez-vous avec votre compte professionnel.</p>
+    </main>
 </body>
 </html>

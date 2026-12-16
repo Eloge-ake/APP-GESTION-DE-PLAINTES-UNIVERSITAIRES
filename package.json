@@ -5,10 +5,15 @@
   "license": "ISC",
   "author": "",
   "type": "commonjs",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "setup": "npm ci && npm run db:init",
+    "db:init": "node scripts/database.js init",
+    "account:create": "node scripts/create-account.js",
+    "account:create:admin": "node scripts/create-account.js --role administrateur",
+    "account:create:responsable": "node scripts/create-account.js --role responsable_filiere",
+    "start": "node src/server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

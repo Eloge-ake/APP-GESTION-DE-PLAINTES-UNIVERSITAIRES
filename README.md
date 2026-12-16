@@ -1,28 +1,73 @@
 # Gestion des plaintes universitaires
 
-Application Express/MySQL avec trois rôles : étudiant, responsable de filière et administrateur. `server.js` est l’unique serveur actif et les pages client utilisent les routes de ce fichier.
+Application Express et MySQL avec trois rôles : étudiant, responsable de filière et administrateur. L’accueil est servi sur `/`, et les rôles professionnels utilisent la page de connexion `/connexion.html`.
 
-Tous les rôles utilisent la page unique `/index.html`. La route `POST /connexion` identifie le compte par son adresse e-mail et renvoie vers l’espace correspondant. Si une même adresse existe dans les tables étudiant et responsable, la connexion est refusée pour éviter toute ambiguïté.
+## Première installation
 
-## Installation
+Prérequis : Node.js 18 ou plus récent et MySQL 8.
 
-1. Installer Node.js et MySQL 8.
-2. Copier `.env.example` en `.env` et renseigner les paramètres MySQL ainsi qu’une valeur aléatoire forte pour `JWT_SECRET`.
-3. Exécuter `database/schema.sql` sur une nouvelle installation. Ce script ne supprime pas les bases ni les données existantes.
-4. Pour une base créée avec l’ancien schéma, sauvegarder la base puis exécuter une seule fois `database/migration_plainte_filiere.sql`.
-5. Exécuter `npm install`, puis `npm start` depuis ce dossier. Le serveur ne démarre pas si MySQL est indisponible.
-6. Ouvrir `http://localhost:5000`.
+1. Créer le fichier de configuration local :
 
-Le schéma ajoute les domaines et filières de démonstration, un compte administrateur et un responsable par filière. Les comptes de démonstration utilisent le mot de passe `MotDePasse123`; remplacez-les avant toute mise en ligne. Les étudiants peuvent créer leur compte depuis la page d’inscription.
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Sur macOS ou Linux, utiliser `cp .env.example .env`. Modifier `.env` et renseigner l’utilisateur et le mot de passe MySQL. Garder `DB_NAME=gestion_plaintes` pour l’initialisation fournie. Remplacer aussi `JWT_SECRET` par une chaîne aléatoire longue.
+
+2. Démarrer le service MySQL, puis installer les dépendances et créer la base et ses tables :
+
+   ```sh
+   npm run setup
+   ```
+
+   Cette commande lance `npm ci` puis `npm run db:init`. Le compte MySQL configuré doit pouvoir créer la base `gestion_plaintes` et ses tables.
+
+3. Créer un compte administrateur initial :
+
+   ```sh
+   npm run account:create:admin
+   ```
+
+4. Créer un responsable de filière :
+
+   ```sh
+   npm run account:create:responsable
+   ```
+
+   Le script demande le nom, le prénom, l’adresse e-mail et, pour un responsable, le code de la filière. Le mot de passe est saisi masqué et doit contenir au moins 12 caractères. Une filière ne peut avoir qu’un seul responsable. Réexécuter la commande pour créer d’autres administrateurs ou des responsables pour les autres filières.
+
+5. Lancer l’application :
+
+   ```sh
+   npm start
+   ```
+
+6. Ouvrir <http://localhost:5000>.
+
+Le schéma d’une nouvelle installation ne crée aucun compte professionnel avec un mot de passe prédéfini. Les étudiants peuvent créer leur compte depuis la page d’inscription.
+
+## Commandes disponibles
+
+- `npm run setup` : installe les dépendances verrouillées et initialise une nouvelle base.
+- `npm run db:init` : initialise ou complète les tables de la base `gestion_plaintes`.
+- `npm run account:create:admin` : crée un administrateur supplémentaire.
+- `npm run account:create:responsable` : crée un responsable affecté à une filière libre.
+- `npm run account:create -- --role administrateur|responsable_filiere` : commande générique équivalente.
+- `npm start` : démarre le serveur après vérification de MySQL et de `JWT_SECRET`.
 
 ## Règles métier
 
-- Une plainte conserve la filière de l’étudiant au moment du dépôt dans `plaintes.id_filiere`. Modifier son profil ne déplace donc pas ses anciennes plaintes.
-- Un responsable est lié à une seule filière par `responsables_pedagogiques.id_filiere` (clé étrangère et contrainte unique).
-- L’API responsable filtre les plaintes sur cette filière et ne renvoie aucune identité d’étudiant.
-- Seule l’API administrateur renvoie nom, prénom, email et identifiant de l’émetteur, avec les plaintes de toutes les filières.
-- Les étudiants voient leur profil modifiable, peuvent déposer des plaintes et consulter leur historique avec les réponses et statuts.
+- Une plainte conserve la filière de l’étudiant au moment du dépôt dans `plaintes.id_filiere`.
+- Un responsable est rattaché à une seule filière et une filière n’a qu’un responsable.
+- Les responsables ne voient que les plaintes de leur filière et ne voient pas l’identité des étudiants.
+- Seule l’interface administrateur peut consulter les informations d’identité liées aux plaintes.
 
-## Configuration
+## Organisation
 
-`CORS_ORIGIN` accepte une liste séparée par des virgules d’origines autorisées lorsqu’un client distinct est utilisé. Les pages servies par Express utilisent la même origine. Les jetons de démonstration expirent après deux heures.
+- `src/server.js` et `src/app.js` : démarrage et configuration Express.
+- `src/config/`, `src/middlewares/`, `src/routes/` et `src/utils/` : accès aux données, authentification, routes et fonctions communes.
+- `public/` : pages, styles, scripts et images du navigateur.
+- `database/` : schéma de départ pour une installation neuve.
+- `scripts/` : initialisation de base et création sécurisée des comptes professionnels.
+
+Le fichier `.env` contient des secrets locaux et ne doit pas être partagé. Les pages servies par Express sont sur la même origine ; `CORS_ORIGIN` ne sert que si un client externe est utilisé.

@@ -28,6 +28,10 @@ async function chargerCompte() {
         compte.role === 'administrateur' ? 'Administrateur' : 'Responsable pédagogique';
     document.getElementById('profil-role').textContent =
         compte.role === 'administrateur' ? 'Administrateur' : 'Responsable pédagogique';
+    document.getElementById('profil-role-profile').textContent =
+        compte.role === 'administrateur' ? 'Administrateur' : 'Responsable pédagogique';
+    document.getElementById('profil-role-detail').textContent =
+        compte.role === 'administrateur' ? 'Administrateur' : 'Responsable pédagogique';
 
     document.getElementById('profil-nom').textContent = compte.nom;
     document.getElementById('profil-prenom').textContent = compte.prenom;
@@ -106,7 +110,7 @@ function ouvrirPlainte(id) {
         ? `<p><strong>Émetteur :</strong> ${escapeHtml(plainte.etudiant_prenom)} ${escapeHtml(plainte.etudiant_nom)}</p>
            <p><strong>Email :</strong> ${escapeHtml(plainte.etudiant_email)}</p>
            <p><strong>ID étudiant :</strong> ${plainte.id_etudiant}</p>`
-        : '<p><strong>Émetteur :</strong> Anonyme</p>'; 
+        : '<p><strong>Émetteur :</strong> Anonyme</p>';
 
     document.getElementById('details-plainte').innerHTML = `
         <div class="detail-plainte">
@@ -165,11 +169,19 @@ function afficherProfil() {
 }
 
 function deconnexion() {
-    if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
-        localStorage.removeItem('token_responsable');
-        localStorage.removeItem('utilisateur');
-        window.location.href = '/index.html';
-    }
+    const dialog = document.getElementById('logout-confirmation');
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('.logout-cancel').focus();
+}
+
+function annulerDeconnexion() {
+    document.getElementById('logout-confirmation').close();
+}
+
+function confirmerDeconnexion() {
+    localStorage.removeItem('token_responsable');
+    localStorage.removeItem('utilisateur');
+    window.location.replace('/connexion.html');
 }
 
 (async function initialiser() {
@@ -180,6 +192,6 @@ function deconnexion() {
         console.error(error);
         localStorage.removeItem('token_responsable');
         localStorage.removeItem('utilisateur');
-        window.location.href = '/index.html';
+        window.location.href = '/connexion.html';
     }
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-        <link rel="icon" type="image/jpeg" href="/assets/fav.jpeg">
+        <link rel="icon" type="image/png" href="/assets/esig.png">
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Espace étudiant — Gestion des plaintes</title>
@@ -27,7 +27,16 @@
                 <h1>Bienvenue <span id="prenom-bienvenue">!</span></h1>
                 <p class="subtitle">Décrivez votre plainte. Elle sera transmise au responsable de votre filière.</p>
                 <form id="form-plainte">
-                    <textarea id="description" maxlength="5000" placeholder="Écrivez votre plainte ici..." required></textarea>
+                    <div class="complaint-field">
+                        <label for="titre-plainte">Objet de la plainte</label>
+                        <input id="titre-plainte" name="titre" type="text" maxlength="150" placeholder="Ex. : Problème d’accès au réseau Wi-Fi" required>
+                        <small>Résumez le problème en quelques mots.</small>
+                    </div>
+                    <div class="complaint-field">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" maxlength="5000" placeholder="Décrivez la situation, les dates concernées et les démarches déjà effectuées..." required></textarea>
+                        <small class="character-count"><span id="description-count">0</span> / 5000 caractères</small>
+                    </div>
                     <button type="submit" class="btn-primary"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Envoyer</button>
                 </form>
             </div>
@@ -41,7 +50,7 @@
                 <div class="profile-summary" id="profile-view">
                     <div class="detail"><span>Nom</span><strong id="profil-nom">—</strong></div>
                     <div class="detail"><span>Prénom</span><strong id="profil-prenom">—</strong></div>
-                    <div class="detail"><span>Email</span><strong id="profil-email">—</strong></div>
+                    <div class="detail"><span>Adresse e-mail</span><strong id="profil-email">—</strong></div>
                     <div class="detail"><span>Filière</span><strong id="profil-filiere">—</strong></div>
                     <div class="detail"><span>Niveau</span><strong id="profil-annee">—</strong></div>
                     <div class="detail"><span>Rôle</span><strong>Étudiant</strong></div>
@@ -49,13 +58,17 @@
                 </div>
                 <div class="profile-details" id="profile-edit" hidden>
                     <form id="form-profil">
-                        <div class="detail"><label for="profil-edit-nom">Nom</label><input id="profil-edit-nom" required maxlength="100"></div>
-                        <div class="detail"><label for="profil-edit-prenom">Prénom</label><input id="profil-edit-prenom" required maxlength="100"></div>
-                        <div class="detail"><label for="profil-edit-email">Email</label><input id="profil-edit-email" type="email" required maxlength="150"></div>
-                        <div class="detail"><label for="profil-edit-filiere">Filière</label><select id="profil-edit-filiere" required></select></div>
-                        <div class="detail"><label for="profil-edit-niveau">Niveau</label><select id="profil-edit-niveau" required><option value="L1">Licence 1</option><option value="L2">Licence 2</option><option value="L3">Licence 3</option></select></div>
-                        <button type="submit" class="btn-primary"><i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> Enregistrer les modifications</button>
-                        <button type="button" class="btn-logout" onclick="annulerModificationProfil()"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Annuler</button>
+                        <div class="profile-edit-grid">
+                            <div class="profile-edit-field"><label for="profil-edit-nom">Nom</label><input id="profil-edit-nom" autocomplete="family-name" required maxlength="100"></div>
+                            <div class="profile-edit-field"><label for="profil-edit-prenom">Prénom</label><input id="profil-edit-prenom" autocomplete="given-name" required maxlength="100"></div>
+                            <div class="profile-edit-field profile-edit-field-wide"><label for="profil-edit-email">Adresse e-mail</label><input id="profil-edit-email" type="email" autocomplete="email" required maxlength="150"></div>
+                            <div class="profile-edit-field"><label for="profil-edit-filiere">Filière</label><select id="profil-edit-filiere" required></select></div>
+                            <div class="profile-edit-field"><label for="profil-edit-niveau">Niveau d’études</label><select id="profil-edit-niveau" required><option value="L1">Licence 1</option><option value="L2">Licence 2</option><option value="L3">Licence 3</option></select></div>
+                        </div>
+                        <div class="profile-edit-actions">
+                            <button type="submit" class="btn-primary"><i class="fa-regular fa-floppy-disk" aria-hidden="true"></i> Enregistrer</button>
+                            <button type="button" class="btn-cancel" onclick="annulerModificationProfil()">Annuler</button>
+                        </div>
                     </form>
                 </div>
                 <button class="btn-logout" onclick="deconnexion()">Se déconnecter</button>

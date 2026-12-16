@@ -1,8 +1,11 @@
 const connexionForm = document.getElementById('connexion-form');
+const messageErreur = document.getElementById('connexion-error');
 
 connexionForm.addEventListener('submit', async event => {
     event.preventDefault();
     const button = connexionForm.querySelector('button[type="submit"]');
+    messageErreur.hidden = true;
+    messageErreur.textContent = '';
     button.disabled = true;
 
     try {
@@ -26,7 +29,8 @@ connexionForm.addEventListener('submit', async event => {
             throw new Error('Rôle de compte inconnu.');
         }
     } catch (error) {
-        alert(error.response?.data?.message || error.message || 'Erreur lors de la connexion.');
+        messageErreur.textContent = error.response?.data?.message || error.message || 'Erreur lors de la connexion.';
+        messageErreur.hidden = false;
         button.disabled = false;
     }
 });

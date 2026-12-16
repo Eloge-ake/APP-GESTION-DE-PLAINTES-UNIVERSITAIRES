@@ -63,36 +63,25 @@ CREATE TABLE IF NOT EXISTS plaintes (
 
 INSERT INTO domaines_pedagogiques (nom_domaine, description) VALUES
     ('Informatique', 'Technologies numériques et systèmes'),
-    ('Gestion', 'Économie, comptabilité et management')
+    ('Gestion', 'Économie, comptabilité et management'),
+    ('Ingénierie et industrie', 'Génie civil et génie industriel')
 ON DUPLICATE KEY UPDATE nom_domaine = VALUES(nom_domaine);
 
 INSERT INTO filieres (nom_filiere, code_filiere, id_domaine)
 SELECT 'Développement d’applications', 'DA', id_domaine FROM domaines_pedagogiques WHERE nom_domaine='Informatique'
-ON DUPLICATE KEY UPDATE code_filiere = VALUES(code_filiere);
+ON DUPLICATE KEY UPDATE nom_filiere = VALUES(nom_filiere), id_domaine = VALUES(id_domaine);
 INSERT INTO filieres (nom_filiere, code_filiere, id_domaine)
 SELECT 'Réseaux et Télécommunications', 'RT', id_domaine FROM domaines_pedagogiques WHERE nom_domaine='Informatique'
-ON DUPLICATE KEY UPDATE code_filiere = VALUES(code_filiere);
+ON DUPLICATE KEY UPDATE nom_filiere = VALUES(nom_filiere), id_domaine = VALUES(id_domaine);
 INSERT INTO filieres (nom_filiere, code_filiere, id_domaine)
 SELECT 'Systèmes Informatiques', 'SI', id_domaine FROM domaines_pedagogiques WHERE nom_domaine='Informatique'
-ON DUPLICATE KEY UPDATE code_filiere = VALUES(code_filiere);
+ON DUPLICATE KEY UPDATE nom_filiere = VALUES(nom_filiere), id_domaine = VALUES(id_domaine);
 INSERT INTO filieres (nom_filiere, code_filiere, id_domaine)
 SELECT 'Gestion des Entreprises', 'GE', id_domaine FROM domaines_pedagogiques WHERE nom_domaine='Gestion'
-ON DUPLICATE KEY UPDATE code_filiere = VALUES(code_filiere);
-
--- Comptes de démonstration historiques : mot de passe commun MotDePasse123.
--- Remplacez ces comptes et leurs mots de passe avant toute mise en ligne.
-INSERT INTO responsables_pedagogiques (nom, prenom, email, mot_de_passe, role, id_filiere)
-SELECT 'Admin', 'Principal', 'admin@gmail.com', '$2b$10$LeflP3.io6H7LXDIMl4UN.BUGZ03YbADcvdQ2adYDRwWcXtFN6TQW', 'administrateur', NULL
-WHERE NOT EXISTS (SELECT 1 FROM responsables_pedagogiques WHERE email='admin@gmail.com');
-INSERT INTO responsables_pedagogiques (nom, prenom, email, mot_de_passe, role, id_filiere)
-SELECT 'Adjra', 'Eloge', 'responsable.da@gmail.com', '$2b$10$LeflP3.io6H7LXDIMl4UN.BUGZ03YbADcvdQ2adYDRwWcXtFN6TQW', 'responsable_filiere', id_filiere FROM filieres WHERE code_filiere='DA'
-ON DUPLICATE KEY UPDATE email = VALUES(email);
-INSERT INTO responsables_pedagogiques (nom, prenom, email, mot_de_passe, role, id_filiere)
-SELECT 'Mensah', 'Ama', 'responsable.rt@gmail.com', '$2b$10$LeflP3.io6H7LXDIMl4UN.BUGZ03YbADcvdQ2adYDRwWcXtFN6TQW', 'responsable_filiere', id_filiere FROM filieres WHERE code_filiere='RT'
-ON DUPLICATE KEY UPDATE email = VALUES(email);
-INSERT INTO responsables_pedagogiques (nom, prenom, email, mot_de_passe, role, id_filiere)
-SELECT 'Koffi', 'Jean', 'responsable.si@gmail.com', '$2b$10$LeflP3.io6H7LXDIMl4UN.BUGZ03YbADcvdQ2adYDRwWcXtFN6TQW', 'responsable_filiere', id_filiere FROM filieres WHERE code_filiere='SI'
-ON DUPLICATE KEY UPDATE email = VALUES(email);
-INSERT INTO responsables_pedagogiques (nom, prenom, email, mot_de_passe, role, id_filiere)
-SELECT 'Agbo', 'Sarah', 'responsable.ge@gmail.com', '$2b$10$LeflP3.io6H7LXDIMl4UN.BUGZ03YbADcvdQ2adYDRwWcXtFN6TQW', 'responsable_filiere', id_filiere FROM filieres WHERE code_filiere='GE'
-ON DUPLICATE KEY UPDATE email = VALUES(email);
+ON DUPLICATE KEY UPDATE nom_filiere = VALUES(nom_filiere), id_domaine = VALUES(id_domaine);
+INSERT INTO filieres (nom_filiere, code_filiere, id_domaine)
+SELECT 'Génie civil', 'GC', id_domaine FROM domaines_pedagogiques WHERE nom_domaine='Ingénierie et industrie'
+ON DUPLICATE KEY UPDATE nom_filiere = VALUES(nom_filiere), id_domaine = VALUES(id_domaine);
+INSERT INTO filieres (nom_filiere, code_filiere, id_domaine)
+SELECT 'Génie industriel', 'GI', id_domaine FROM domaines_pedagogiques WHERE nom_domaine='Ingénierie et industrie'
+ON DUPLICATE KEY UPDATE nom_filiere = VALUES(nom_filiere), id_domaine = VALUES(id_domaine);

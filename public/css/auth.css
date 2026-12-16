@@ -193,6 +193,17 @@ body {
     margin-bottom: 35px;
 }
 
+.connexionForm .formError {
+    margin: -18px 0 22px;
+    padding: 11px 13px;
+    border: 1px solid #f0b8bb;
+    border-radius: 8px;
+    background: #fff1f1;
+    color: #a3262d;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
 /* CHAMPS */
 
 .connexionForm .formGroup {

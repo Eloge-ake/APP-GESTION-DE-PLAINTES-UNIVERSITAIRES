@@ -2,10 +2,10 @@
 <html lang="fr">
 
 <head>
-        <link rel="icon" type="image/jpeg" href="/assets/fav.jpeg">
+        <link rel="icon" type="image/png" href="/assets/esig.png">
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espace Responsable Pédagogique</title>
+    <title>Espace de gestion — Gestion des plaintes</title>
     <link rel="stylesheet" href="/css/administration.css">
     <link rel="stylesheet" href="/css/notifications.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
@@ -21,7 +21,7 @@
             <div class="logo">
                 <img class="logo-icon" src="/assets/esig.png" alt="Logo ESIG">
                 <div>
-                    <h2>GESTION DE</h2>
+                    <h2>GESTION DES</h2>
                     <h2>PLAINTES</h2>
                 </div>
             </div>
@@ -252,7 +252,7 @@
 
                         <h2 id="profil-nom-complet">Jean Dupont</h2>
 
-                        <p>Responsable pédagogique</p>
+                        <p id="profil-role-profile">Responsable pédagogique</p>
 
                     </div>
 
@@ -270,7 +270,7 @@
                         </div>
 
                         <div class="detail-item">
-                            <span>Email</span>
+                            <span>Adresse e-mail</span>
                             <strong id="profil-email">jean@email.com</strong>
                         </div>
 
@@ -286,7 +286,7 @@
 
                         <div class="detail-item">
                             <span>Rôle</span>
-                            <strong>Responsable pédagogique</strong>
+                            <strong id="profil-role-detail">Responsable pédagogique</strong>
                         </div>
 
                     </div>
@@ -303,7 +303,15 @@
         </main>
 
     </div>
-
+    <dialog id="logout-confirmation" class="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-description">
+        <div class="logout-dialog-icon" aria-hidden="true"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+        <h2 id="logout-title">Confirmer la déconnexion</h2>
+        <p id="logout-description">Voulez-vous vraiment quitter votre espace administrateur&nbsp;?</p>
+        <div class="logout-dialog-actions">
+            <button type="button" class="logout-cancel" onclick="annulerDeconnexion()">Rester connecté</button>
+            <button type="button" class="logout-confirm" onclick="confirmerDeconnexion()">Se déconnecter</button>
+        </div>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="/js/notifications.js"></script>

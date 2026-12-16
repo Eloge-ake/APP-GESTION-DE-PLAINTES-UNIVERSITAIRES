@@ -96,16 +96,23 @@ function annulerModificationProfil() {
 
 document.getElementById('form-plainte').addEventListener('submit', async event => {
     event.preventDefault();
+    const titre = document.getElementById('titre-plainte').value.trim();
     const description = document.getElementById('description').value.trim();
     if (!description) return notifier('Veuillez décrire votre plainte avant de l’envoyer.', 'error');
     try {
-        const response = await apiStudent.post('/api/plaintes', { description });
+        const response = await apiStudent.post('/api/plaintes', { titre, description });
+        document.getElementById('titre-plainte').value = '';
         document.getElementById('description').value = '';
+        document.getElementById('description-count').textContent = '0';
         notifier(response.data.message, 'success');
         await chargerHistoriqueEtudiant();
     } catch (error) {
         notifier(error.response?.data?.message || 'Impossible d’envoyer la plainte.');
     }
+});
+
+document.getElementById('description').addEventListener('input', event => {
+    document.getElementById('description-count').textContent = event.target.value.length;
 });
 
 document.getElementById('form-profil').addEventListener('submit', async event => {
@@ -130,7 +137,7 @@ document.getElementById('form-profil').addEventListener('submit', async event =>
 function deconnexion() {
     localStorage.removeItem('token_etudiant');
     localStorage.removeItem('utilisateur');
-    window.location.href = '/index.html';
+    window.location.href = '/connexion.html';
 }
 
 chargerProfilEtudiant().catch(error => {
