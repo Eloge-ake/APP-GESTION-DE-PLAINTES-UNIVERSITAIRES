@@ -44,7 +44,7 @@ Prérequis : Node.js 18 ou plus récent et MySQL 8.
 
 6. Ouvrir <http://localhost:5000>.
 
-Le schéma d’une nouvelle installation ne crée aucun compte professionnel avec un mot de passe prédéfini. Les étudiants peuvent créer leur compte depuis la page d’inscription.
+Le schéma d’une nouvelle installation ne crée aucun compte professionnel avec un mot de passe prédéfini. Chaque mot de passe administrateur ou responsable est choisi lors de l’exécution de la commande de création correspondante ; il n’existe donc pas de mot de passe fixe à publier dans ce README. Choisissez un mot de passe distinct pour chaque compte et conservez-le dans le gestionnaire de mots de passe de l’organisation. Les étudiants peuvent créer leur compte depuis la page d’inscription.
 
 ## Commandes disponibles
 
