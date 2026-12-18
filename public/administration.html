@@ -303,6 +303,15 @@
         </main>
 
     </div>
+    <dialog id="delete-complaint-dialog" class="logout-dialog" aria-labelledby="delete-complaint-title" aria-describedby="delete-complaint-description">
+        <div class="logout-dialog-icon delete-dialog-icon" aria-hidden="true"><i class="fa-regular fa-trash-can"></i></div>
+        <h2 id="delete-complaint-title">Supprimer cette plainte&nbsp;?</h2>
+        <p id="delete-complaint-description">Elle sera retirée des espaces de l’étudiant, du responsable et de l’administration.</p>
+        <div class="logout-dialog-actions">
+            <button id="cancel-delete-complaint" type="button" class="logout-cancel" onclick="annulerSuppressionPlainte()">Annuler</button>
+            <button id="confirm-delete-complaint" type="button" class="logout-confirm" onclick="supprimerPlainte()">Supprimer</button>
+        </div>
+    </dialog>
     <dialog id="logout-confirmation" class="logout-dialog" aria-labelledby="logout-title" aria-describedby="logout-description">
         <div class="logout-dialog-icon" aria-hidden="true"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
         <h2 id="logout-title">Confirmer la déconnexion</h2>

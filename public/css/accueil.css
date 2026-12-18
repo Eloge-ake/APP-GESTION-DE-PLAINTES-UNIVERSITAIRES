@@ -6,7 +6,11 @@ body {
     padding: 24px;
     display: grid;
     place-items: center;
-    background-image: url(../assets/campus-01.webp);
+    background-color: #111827;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .48)),
+        url("../assets/campus-01.webp");
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     color: #202b42;
@@ -17,10 +21,12 @@ body {
     width: min(100%, 650px);
     padding: 58px 54px;
     text-align: center;
-    background: #fff;
-    border: 1px solid #e8ecf3;
+    background: rgba(255, 255, 255, .86);
+    border: 1px solid rgba(255, 255, 255, .72);
     border-radius: 22px;
-    box-shadow: 0 20px 60px #243a6617;
+    box-shadow: 0 24px 70px rgba(8, 25, 55, .28);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    backdrop-filter: blur(18px) saturate(125%);
 }
 
 .logo { width: 78px; height: 78px; object-fit: contain; margin-bottom: 18px; }

@@ -52,6 +52,30 @@ router.get('/api/admin/plaintes', auth(['administrateur']), async (req, res) => 
     }
 });
 
+router.delete('/api/admin/plaintes/:id', auth(['administrateur']), async (req, res) => {
+    try {
+        const idPlainte = Number(req.params.id);
+        if (!Number.isInteger(idPlainte) || idPlainte <= 0) {
+            return res.status(400).json({ message: 'Identifiant de plainte invalide.' });
+        }
+
+        const [result] = await db.execute(`
+            UPDATE plaintes
+            SET est_supprimee=TRUE
+            WHERE id_plainte=? AND est_supprimee=FALSE
+        `, [idPlainte]);
+
+        if (!result.affectedRows) {
+            return res.status(404).json({ message: 'Plainte introuvable.' });
+        }
+
+        res.json({ message: 'Plainte supprimée des espaces de gestion.' });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Erreur lors de la suppression de la plainte.' });
+    }
+});
+
 router.patch('/api/plaintes/:id/statut', auth(['responsable_filiere', 'administrateur']), async (req, res) => {
     try {
         const idPlainte = Number(req.params.id);
@@ -66,7 +90,7 @@ router.patch('/api/plaintes/:id/statut', auth(['responsable_filiere', 'administr
         let sql = `
             SELECT p.id_plainte
             FROM plaintes p
-            WHERE p.id_plainte=?
+            WHERE p.id_plainte=? AND p.est_supprimee=FALSE
         `;
         const params = [idPlainte];
         if (req.user.role === 'responsable_filiere') {

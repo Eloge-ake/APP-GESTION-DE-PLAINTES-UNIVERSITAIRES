@@ -60,6 +60,7 @@ Le schéma d’une nouvelle installation ne crée aucun compte professionnel ave
 - Une plainte conserve la filière de l’étudiant au moment du dépôt dans `plaintes.id_filiere`.
 - Un responsable est rattaché à une seule filière et une filière n’a qu’un responsable.
 - Les responsables ne voient que les plaintes de leur filière et ne voient pas l’identité des étudiants.
+- Seul un administrateur peut supprimer une plainte ; elle est alors masquée dans tous les espaces.
 - Seule l’interface administrateur peut consulter les informations d’identité liées aux plaintes.
 
 ## Organisation

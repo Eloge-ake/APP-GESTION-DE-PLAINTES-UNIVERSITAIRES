@@ -446,6 +446,33 @@ nav {
     white-space: nowrap;
 }
 
+.plainte-delete-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border: 1px solid #f0c5c7;
+    border-radius: 8px;
+    background: #fff6f6;
+    color: #b9343d;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.plainte-delete-button:hover {
+    border-color: #d98a8e;
+    background: #ffe9e9;
+}
+
+.plainte-delete-button:focus-visible {
+    outline: 3px solid #e5a3a6;
+    outline-offset: 2px;
+}
+
 .en-cours {
     background: #fff1d9;
     color: #b8790b;
@@ -753,6 +780,11 @@ nav {
     font-size: 20px;
 }
 
+.delete-dialog-icon {
+    background: #fff0f0;
+    color: #b9343d;
+}
+
 .logout-dialog h2 {
     margin-bottom: 9px;
     color: var(--bleu);
@@ -801,6 +833,11 @@ nav {
 .logout-dialog-actions button:focus-visible {
     outline: 3px solid #88a9db;
     outline-offset: 2px;
+}
+
+.logout-dialog-actions button:disabled {
+    cursor: wait;
+    opacity: .65;
 }
 
 

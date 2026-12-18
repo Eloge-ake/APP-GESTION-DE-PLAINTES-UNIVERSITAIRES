@@ -8,6 +8,7 @@ apiManagement.interceptors.request.use(config => {
 
 let compte = null;
 let plaintes = [];
+let plainteASupprimer = null;
 
 function escapeHtml(value) {
     const div = document.createElement('div');
@@ -86,6 +87,7 @@ function afficherListe(containerId, liste, avecDetails) {
                 </div>
             </div>
             <span class="statut en-cours">${statutLabel(plainte.statut)}</span>
+            ${compte.role === 'administrateur' ? `<button type="button" class="plainte-delete-button" aria-label="Supprimer la plainte numéro ${plainte.id_plainte}" onclick="event.stopPropagation(); demanderSuppressionPlainte(${plainte.id_plainte})"><i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Supprimer</span></button>` : ''}
         </div>`).join('');
 }
 
@@ -150,6 +152,36 @@ async function validerStatut(id) {
         await chargerPlaintes();
     } catch (error) {
         notifier(error.response?.data?.message || 'Impossible de modifier la plainte.');
+    }
+}
+
+function demanderSuppressionPlainte(id) {
+    if (compte?.role !== 'administrateur') return;
+    plainteASupprimer = Number(id);
+    document.getElementById('delete-complaint-dialog').showModal();
+    document.getElementById('cancel-delete-complaint').focus();
+}
+
+function annulerSuppressionPlainte() {
+    plainteASupprimer = null;
+    document.getElementById('delete-complaint-dialog').close();
+}
+
+async function supprimerPlainte() {
+    if (compte?.role !== 'administrateur' || !Number.isInteger(plainteASupprimer)) return;
+
+    const button = document.getElementById('confirm-delete-complaint');
+    button.disabled = true;
+    try {
+        const response = await apiManagement.delete(`/api/admin/plaintes/${plainteASupprimer}`);
+        document.getElementById('delete-complaint-dialog').close();
+        plainteASupprimer = null;
+        notifier(response.data.message, 'success');
+        await chargerPlaintes();
+    } catch (error) {
+        notifier(error.response?.data?.message || 'Impossible de supprimer la plainte.');
+    } finally {
+        button.disabled = false;
     }
 }
 
